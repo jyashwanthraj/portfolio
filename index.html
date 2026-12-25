@@ -1,241 +1,685 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio</title>
-  <link rel="window icon" type="image/png" href="Rocket-Download-Transparent-PNG-Image.png">
-
+  <title>Jangam Yashwanth Raj — Data Engineer</title>
+  <meta name="description" content="Data Engineer building reliable ETL/ELT pipelines, medallion lakehouse architectures, and automated data quality systems." />
   <style>
-    @font-face {
-      font-family: "DejaVu";
-      src: url("./fonts/DejaVuSansMono.ttf") format("truetype");
+    :root {
+      --bg: #090b10;
+      --surface: #10141c;
+      --surface-2: #151b26;
+      --border: #202838;
+      --border-strong: #2e3a52;
+      --text: #f1f5f9;
+      --text-secondary: #a8b3c7;
+      --muted: #708099;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      color: rgb(201 202 204);
-      /* font-family: "DejaVu Sans Mono"; */
-      font-family: "DejaVu";
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: #1d1f21;
-      width: 100%;
-      min-height: 100vh;
-      height: fit-content;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    nav>a {
-      color: rgb(43 188 137);
-      text-decoration: none;
-      height: 1.5rem;
-    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 
-    nav>a:nth-child(2) {
-      --pgap: 0.75rem;
-      --mgap: 16px;
-      border-top-width: 0px;
-      border-bottom-width: 0px;
-      border-left-width: 2px;
-      border-right-width: 2px;
-      border-style: dashed;
-      padding-inline: var(--pgap);
-      margin-inline: var(--mgap);
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 11, 16, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
-
-    .flex {
+    .nav-inner {
+      height: 64px;
       display: flex;
-    }
-
-    .flex-col {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .justify-center {
-      justify-content: center;
-    }
-
-    .justify-between {
+      align-items: center;
       justify-content: space-between;
+      gap: 20px;
     }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover { color: var(--text); }
 
-    .align-center {
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; background: linear-gradient(135deg, #0ea5e9, #4f46e5); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 68px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.11), transparent 45%),
+        radial-gradient(circle at 18% 75%, rgba(99, 102, 241, 0.08), transparent 45%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
       align-items: center;
     }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      margin-bottom: 20px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      max-width: 560px;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-links {
+      margin-top: 26px;
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .hero-links a:hover { color: var(--accent); }
 
-    .content-center {
+    .arch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .arch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .arch-svg { width: 100%; height: auto; display: block; }
+
+    /* Sections */
+    section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      margin: 0 0 32px;
+      color: var(--text-secondary);
+      max-width: 640px;
+    }
+
+    /* Pillars */
+    .pillars {
       display: grid;
-      place-content: center;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .pillar-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .pillar h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .pillar p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
 
-    .contain {
-      width: 60%;
-      margin-inline: auto;
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .project-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .project-card h3 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .project-badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .project-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .project-links {
+      display: flex;
+      gap: 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .project-links a:hover { text-decoration: underline; }
+
+    /* Stack */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stack-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .stack-box h4 {
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .stack-box ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--text);
     }
 
-    .highlight {
-      border-radius: 0.375rem;
-      background-color: rgb(49 54 59);
-      padding-inline: 0.25rem;
+    /* Writing */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+    .article-card:hover { border-color: var(--accent); }
+    .article-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .article-card h3 { margin: 0; font-size: 16px; }
+    .article-card p { margin: 0; font-size: 13px; color: var(--text-secondary); }
+
+    /* Contact & Footer */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .contact-card h2 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
+    .contact-card p { margin: 0; color: var(--text-secondary); max-width: 520px; }
+
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .pillars, .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .projects-grid, .articles-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .pillars, .stack-grid { grid-template-columns: 1fr; }
+      .contact-card { padding: 24px; }
     }
   </style>
 </head>
-
 <body>
-  <header class="flex contain justify-between align-center" style="height: 10rem">
-    <h1 style="font-size: 30px">🚀Yash</h1>
-    <nav class="flex">
-      <a class="content-center" href="./index.html">Home</a>
-      <a class="content-center" href="./projects.html">Projects</a>
-      <a class="content-center" href="">Articles</a>
-    </nav>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">YR</span>
+        <span>Jangam Yashwanth Raj</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#focus">Focus</a>
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-sm" href="https://github.com/jyashwanthraj" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </header>
-  <main style="margin-block: 3.5rem">
-    <div class="contain flex-col" style="gap: 1.75rem">
-      <p style="font-size: 2.1rem; color: #eee; font-weight: 600">
-        Hey 👋, I'm Yashwanth.
-      </p>
-      <p style="line-height: 2rem" class="text-dimGrey leading-8">
-        I'm a Data science graduate student who loves to work
-        <span class="highlight">with data✨</span>
-        with modern technologies.Currently learning
-        <span class="highlight">Data science🔭</span>
-        while also solidifying my already acquired knowledge of <span class="highlight">Data science🔭</span>
-      </p>
-      <div class="flex align-center" style="gap: 1.4rem">
-        <span>Find me on:</span>
-        <div class="flex" style="gap: 1rem">
-          <a class="content-center" href="https://github.com/jyashwanthraj" target="_blank">
-            <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="github" role="img" height="19"
-              width="19" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"
-              class="svg-inline--fa fa-github fa-lg">
-              <path fill="currentColor"
-                d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
-                class=""></path>
-            </svg>
-          </a>
-          <a class="content-center" href="mailto:jangamyashwanthraju@gmail.com" target="_blank">
-            <svg aria-hidden="true" focusable="false" data-prefix="fab" height="19" width="19" data-icon="twitter"
-              role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
-              class="svg-inline--fa fa-twitter fa-lg">
-              <path fill="currentColor"
-                d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"
-                class=""></path>
-            </svg>
-          </a>
-          <a class="content-center" href="https://www.linkedin.com/in/yashwanth-raju-jangam-08419421a" target="_blank">
-            <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="linkedin" role="img"
-              xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" height="19" width="19"
-              class="svg-inline--fa fa-linkedin fa-lg">
-              <path fill="currentColor"
-                d="M416 32H31.9C14.3 32 0 46.5 0 64.3V448c0 17.6 14.4 32 32 32H416c17.6 0 32-14.4 32-32V64.3c0-17.8-14.4-32.3-32-32.3zM135.5 416H71V214.5h64.5V416zm-32.3-224c-21.1 0-38.4-17.1-38.4-38.4s17.1-38.4 38.4-38.4c21.2 0 38.4 17.1 38.4 38.4s-17.2 38.4-38.4 38.4zm281.8 224h-64.5V311.4c0-28.6-.5-65.4-39.8-65.4-39.8 0-45.9 31.1-45.9 63.2V416h-64.3V214.5h59.9v33.7h.8c8.4-15.9 28.9-32.6 59.2-32.6 63.4 0 75.2 41.8 75.2 96.2V416zM208 416h-64.5V214.5H208V416z"
-                class=""></path>
-            </svg>
-          </a>
-          <a href="mailto:dev.adewale@gmail.com"><svg aria-hidden="true" focusable="false" data-prefix="fas"
-              data-icon="at" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
-              class="svg-inline--fa fa-at fa-lg">
-              <path fill="currentColor"
-                d="M256 64C150 64 64 150 64 256s86 192 192 192c17.7 0 32 14.3 32 32s-14.3 32-32 32C114.6 512 0 397.4 0 256S114.6 0 256 0S512 114.6 512 256v32c0 53-43 96-96 96c-29.3 0-55.6-13.2-73.2-33.9C320 371.1 289.5 384 256 384c-70.7 0-128-57.3-128-128s57.3-128 128-128c27.9 0 53.7 8.9 74.7 24.1c5.7-5 13.1-8.1 21.3-8.1c17.7 0 32 14.3 32 32v80 32c0 17.7 14.3 32 32 32s32-14.3 32-32V256c0-106-86-192-192-192zm64 192c0-35.3-28.7-64-64-64s-64 28.7-64 64s28.7 64 64 64s64-28.7 64-64z"
-                class=""></path>
-            </svg></a>
+
+  <main id="top">
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill"><span class="status-dot"></span>Data Engineer · Lakehouse &amp; Pipelines</div>
+          <h1>Building <span>reliable data systems</span> from ingestion to insight.</h1>
+          <p class="hero-lead">
+            I'm <strong>Jangam Yashwanth Raj</strong> — a Data Engineer focused on scalable ETL/ELT pipelines, medallion lakehouse architectures (<code>Bronze → Silver → Gold</code>), automated data quality checks, and clean developer tooling.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn" href="mailto:jangamyashwanthraju@gmail.com">Get in Touch</a>
+          </div>
+          <div class="hero-links">
+            <a href="https://github.com/jyashwanthraj" target="_blank" rel="noopener">github.com/jyashwanthraj</a>
+            <a href="https://www.linkedin.com/in/yashwanth-raju-jangam-08419421a" target="_blank" rel="noopener">linkedin/yashwanth-raju</a>
+          </div>
+        </div>
+
+        <div class="arch-card" aria-label="Medallion architecture diagram">
+          <div class="arch-head">
+            <span>Reference Pipeline</span>
+            <span>Medallion</span>
+          </div>
+          <svg class="arch-svg" viewBox="0 0 380 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="18" width="102" height="54" rx="8" fill="#151b26" stroke="#2e3a52"/>
+            <circle cx="24" cy="37" r="4" fill="#d97706"/>
+            <text x="35" y="41" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="11" font-weight="600">Bronze</text>
+            <text x="20" y="59" fill="#708099" font-family="ui-monospace, monospace" font-size="9.5">Raw Ingestion</text>
+
+            <rect x="139" y="18" width="102" height="54" rx="8" fill="#151b26" stroke="#38bdf8"/>
+            <circle cx="155" cy="37" r="4" fill="#38bdf8"/>
+            <text x="166" y="41" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="11" font-weight="600">Silver</text>
+            <text x="151" y="59" fill="#708099" font-family="ui-monospace, monospace" font-size="9.5">Clean &amp; Validated</text>
+
+            <rect x="270" y="18" width="102" height="54" rx="8" fill="#151b26" stroke="#818cf8"/>
+            <circle cx="286" cy="37" r="4" fill="#818cf8"/>
+            <text x="297" y="41" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="11" font-weight="600">Gold</text>
+            <text x="282" y="59" fill="#708099" font-family="ui-monospace, monospace" font-size="9.5">Analytics Marts</text>
+
+            <path d="M110 45 H139" stroke="#38bdf8" stroke-width="1.6"/>
+            <path d="M241 45 H270" stroke="#818cf8" stroke-width="1.6"/>
+
+            <rect x="8" y="102" width="364" height="52" rx="8" fill="#0d1118" stroke="#202838"/>
+            <text x="22" y="124" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10" font-weight="600">QUALITY &amp; ORCHESTRATION</text>
+            <text x="22" y="142" fill="#a8b3c7" font-family="ui-monospace, monospace" font-size="10">Contract Checks · Skew Gini · Wave Backfills · CI/CD</text>
+
+            <rect x="8" y="170" width="175" height="48" rx="8" fill="#0d1118" stroke="#202838"/>
+            <text x="22" y="191" fill="#10b981" font-family="ui-monospace, monospace" font-size="10" font-weight="600">AUDIT LEDGER</text>
+            <text x="22" y="207" fill="#708099" font-family="ui-monospace, monospace" font-size="9.5">Idempotent run tracking</text>
+
+            <rect x="197" y="170" width="175" height="48" rx="8" fill="#0d1118" stroke="#202838"/>
+            <text x="211" y="191" fill="#818cf8" font-family="ui-monospace, monospace" font-size="10" font-weight="600">SLA GATING</text>
+            <text x="211" y="207" fill="#708099" font-family="ui-monospace, monospace" font-size="9.5">GO / WARN / NO_GO</text>
+
+            <path d="M190 72 V102" stroke="#2e3a52" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <path d="M95 154 V170" stroke="#2e3a52" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <path d="M285 154 V170" stroke="#2e3a52" stroke-width="1.3" stroke-dasharray="3 3"/>
+          </svg>
         </div>
       </div>
+    </div>
 
-      <div id="post">
-        <div class="head" style="display: flex; flex-direction: row; gap: 1vmin;"> 
-          <p style="font-size: 2.1rem; color: #eee; font-weight: 600; margin-bottom: 3vmin;">
-            Posts
-          </p>
-          <p style="font-size: 2.1rem; color: #eee; font-weight: 600; margin-bottom: 3vmin;">
-          <svg aria-hidden="true" focusable="false" data-prefix="fas"  data-icon="link" role="img" height="24" width="24"
-            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" class="text-dimGrey svg-inline--fa fa-link fa-sm">
-            <path fill="currentColor"
-              d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"
-              class=""></path>
-          </svg>:
-        </p>
-        </div>
-        <div class="posted" style="display: flex; flex-direction: row; gap: 1vmin; margin-bottom: 2vmin;">
-          <div class="date" style="--tw-text-opacity: 1;
-          color: rgb(107 114 128/var(--tw-text-opacity));">
-           02 AUG 2023
+    <section id="focus">
+      <div class="container">
+        <div class="section-eyebrow">Capabilities</div>
+        <h2 class="section-title">Engineering Focus</h2>
+        <p class="section-sub">Core principles I apply when designing pipelines, warehouse models, and internal data platforms.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <h3>Pipeline Engineering</h3>
+            <p>Idempotent batch and incremental ingestion with deterministic retries, partition pruning, and safe backfill execution.</p>
           </div>
-          <div class="pointerss">:</div>
-          <div class="link" >
-            <a href="https://medium.com/@208r1a6734/how-to-connect-the-gpu-in-google-colab-5ff4cbd4b0a1
-            " style="text-decoration-color: #d37ea8; text-decoration-line: underline; text-underline-offset: 4px; ">How to utilize the GPU in Google Colab  </a>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <h3>Medallion Architecture</h3>
+            <p>Clear separation across Bronze, Silver, and Gold layers with explicit grain, schema contracts, and modular SQL modeling.</p>
           </div>
-        </div>
-        <div class="posted" style="display: flex; flex-direction: row; gap: 1vmin; margin-bottom: 2vmin;">
-          <div class="date" style="--tw-text-opacity: 1;  
-          color: rgb(107 114 128/var(--tw-text-opacity));">
-            28 JUL 2023
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <h3>Quality &amp; Reliability</h3>
+            <p>Automated validation, skew and hot-partition detection, OOM/memory guardrails, and SLA breach simulation before execution.</p>
           </div>
-          <div class="pointerss">:</div>
-          <div class="link" >
-            <a href="https://medium.com/@208r1a6734/10-machine-learning-algorithms-b31638fd3753" style="text-decoration-color: #d37ea8; text-decoration-line: underline; text-underline-offset: 4px; ">top 10 Machine Learning Algorithms</a>
+          <div class="pillar">
+            <div class="pillar-num">04</div>
+            <h3>CI/CD &amp; Tooling</h3>
+            <p>Automated linting, unit and integration test suites, Dockerized workflows, and clean local UIs for engineering visibility.</p>
           </div>
         </div>
       </div>
+    </section>
 
+    <section id="projects">
+      <div class="container">
+        <div class="section-eyebrow">Selected Work</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-sub">Data engineering systems, analytics workflows, and developer tools built in the open.</p>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <h3>BackfillSim (meridian-workspace)</h3>
+              <span class="project-badge">Flagship</span>
+            </div>
+            <p>Zero-dependency Python simulator for partition-aware backfill blast radius, lookback propagation, Gini skew detection, OOM/SLA gating, and balanced wave scheduling — complete with a local web UI and SQLite audit ledger.</p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">Data Quality</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/jyashwanthraj/meridian-workspace" target="_blank" rel="noopener">Source Code →</a>
+              <a href="https://jyashwanthraj.github.io/meridian-workspace/" target="_blank" rel="noopener">Live Workspace →</a>
+            </div>
+          </article>
 
-      <div id="tech" style="display: grid; margin-top: 0.5vmin; margin-bottom: 5vmin;">
-        <p style="font-size: 2.1rem; color: #eee; font-weight: 600; margin-bottom: 3vmin;">
-          Technologies:
-        </p>
-        <p style="line-height: 2rem" class="text-dimGrey leading-8">
-          Here's a list of that i have learnt :
-        </p>
-        <div id="lang" style="display: inline-flex; gap: 10px; padding: 10px;">
-          <svg xmlns="http://www.w3.org/2000/svg" height="19" fill="white" width="19"
-            viewBox="0 0 640 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
-            <path
-              d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z" />
-          </svg>
-          <p style="line-height: 1.5rem" class="text-dimGrey leading-8">
-            Languages : C, C++, Python, HTML
-          </p>
-        </div>
-        <div id="pack" style="display: inline-flex; gap: 10px; padding: 10px;">
-          <svg xmlns="http://www.w3.org/2000/svg" height="19" width=19
-            viewBox="0 0 512 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
-            <style>
-              svg {
-                fill: #ffffff
-              }
-            </style>
-            <path
-              d="M234.5 5.7c13.9-5 29.1-5 43.1 0l192 68.6C495 83.4 512 107.5 512 134.6V377.4c0 27-17 51.2-42.5 60.3l-192 68.6c-13.9 5-29.1 5-43.1 0l-192-68.6C17 428.6 0 404.5 0 377.4V134.6c0-27 17-51.2 42.5-60.3l192-68.6zM256 66L82.3 128 256 190l173.7-62L256 66zm32 368.6l160-57.1v-188L288 246.6v188z" />
-          </svg>
-          <p style="line-height: 1.5rem" class="text-dimGrey leading-8">
-            Packages : numpy, pandas, sklearn, matplotlib, computer vision(cv2), cvzone
-          </p>
-        </div>
-        <div id="database" style="display: inline-flex; gap: 10px; padding: 10px;">
-          <svg xmlns="http://www.w3.org/2000/svg" height="19" width="19"
-            viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
-            <style>
-              svg {
-                fill: #ffffff
-              }
-            </style>
-            <path
-              d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z" />
-          </svg>
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Databricks Lakehouse Lab</h3>
+              <span class="project-badge">Data Platform</span>
+            </div>
+            <p>Hands-on Databricks notebooks and lakehouse engineering workflows exploring distributed transformations, Spark optimization patterns, and scalable data processing.</p>
+            <div class="tags">
+              <span class="tag">Databricks</span>
+              <span class="tag">PySpark</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Lakehouse</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/jyashwanthraj/Databricks" target="_blank" rel="noopener">Repository →</a>
+            </div>
+          </article>
 
-          <p style="line-height: 1.5rem" class="text-dimGrey leading-8">
-            DataBase : MySql
-          </p>
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Malicious Server Hack Detection</h3>
+              <span class="project-badge">ML Pipeline</span>
+            </div>
+            <p>Predictive modeling pipeline designed to detect anomalous server behavior patterns early, helping flag potential intrusion events before impact.</p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Jupyter</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/jyashwanthraj/Malicious-Server-Hack" target="_blank" rel="noopener">Repository →</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>100 Free Storefront Templates</h3>
+              <span class="project-badge">Open Tooling</span>
+            </div>
+            <p>Zero-build static template gallery with 100 curated themes across 10 collections, drop-in <code>resources/</code> customization, automated validation, and 101 downloadable ZIP kits deployed via GitHub Pages.</p>
+            <div class="tags">
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Python Bundler</span>
+              <span class="tag">GitHub Pages</span>
+            </div>
+            <div class="project-links">
+              <a href="https://jyashwanthraj.github.io/meridian-workspace/" target="_blank" rel="noopener">Live Gallery →</a>
+              <a href="./projects.html">More Projects →</a>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
+
+    <section id="stack">
+      <div class="container">
+        <div class="section-eyebrow">Toolkit</div>
+        <h2 class="section-title">Technical Stack</h2>
+        <p class="section-sub">Technologies I use across data pipelines, analytics engineering, and software delivery.</p>
+        <div class="stack-grid">
+          <div class="stack-box">
+            <h4>Languages</h4>
+            <ul>
+              <li>Python</li>
+              <li>SQL</li>
+              <li>C / C++</li>
+              <li>TypeScript / JavaScript</li>
+            </ul>
+          </div>
+          <div class="stack-box">
+            <h4>Data &amp; Lakehouse</h4>
+            <ul>
+              <li>Databricks</li>
+              <li>PySpark</li>
+              <li>MySQL &amp; SQLite</li>
+              <li>dbt-style SQL Modeling</li>
+            </ul>
+          </div>
+          <div class="stack-box">
+            <h4>Engineering &amp; CI</h4>
+            <ul>
+              <li>Git &amp; GitHub Actions</li>
+              <li>Docker &amp; Terraform</li>
+              <li>Ruff / unittest / pytest</li>
+              <li>Linux CLI &amp; Automation</li>
+            </ul>
+          </div>
+          <div class="stack-box">
+            <h4>ML &amp; Analytics</h4>
+            <ul>
+              <li>NumPy &amp; Pandas</li>
+              <li>Scikit-learn</li>
+              <li>Keras / OpenCV</li>
+              <li>Matplotlib &amp; Jupyter</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="writing">
+      <div class="container">
+        <div class="section-eyebrow">Articles</div>
+        <h2 class="section-title">Technical Writing</h2>
+        <p class="section-sub">Guides and practical notes published on Medium.</p>
+        <div class="articles-grid">
+          <a class="article-card" href="https://medium.com/@208r1a6734/10-machine-learning-algorithms-b31638fd3753" target="_blank" rel="noopener">
+            <span class="article-meta">MEDIUM · MACHINE LEARNING</span>
+            <h3>10 Machine Learning Algorithms</h3>
+            <p>A clear walkthrough of foundational supervised and unsupervised algorithms and when to apply each.</p>
+          </a>
+          <a class="article-card" href="https://medium.com/@208r1a6734/how-to-connect-the-gpu-in-google-colab-5ff4cbd4b0a1" target="_blank" rel="noopener">
+            <span class="article-meta">MEDIUM · CLOUD COMPUTE</span>
+            <h3>How to Connect a GPU in Google Colab</h3>
+            <p>Step-by-step setup guide for enabling hardware acceleration in Colab notebooks for faster training.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom:0;">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <h2>Let's connect</h2>
+            <p>Open to discussing data engineering architecture, pipeline reliability, lakehouse projects, and collaborations.</p>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="mailto:jangamyashwanthraju@gmail.com">Email Me</a>
+            <a class="btn" href="https://www.linkedin.com/in/yashwanth-raju-jangam-08419421a" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/jyashwanthraj" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer></footer>
-</body>
 
+  <footer class="container">
+    <span>© 2026 Jangam Yashwanth Raj</span>
+    <span><a href="https://github.com/jyashwanthraj/portfolio" target="_blank" rel="noopener">Portfolio Source</a> · <a href="./projects.html">All Projects</a></span>
+  </footer>
+</body>
 </html>
