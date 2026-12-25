@@ -1,197 +1,441 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>projects</title>
-    <link rel="window icon" type="image/png" href="Rocket-Download-Transparent-PNG-Image.png">
-    <style>
-         @font-face {
-        font-family: "DejaVu";
-        src: url("./fonts/DejaVuSansMono.ttf") format("truetype");
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        color: rgb(201 202 204);
-        /* font-family: "DejaVu Sans Mono"; */
-        font-family: "DejaVu";
-      }
-      body {
-        background-color: #1d1f21;
-        width: 100%;
-        min-height: 100vh;
-        height: fit-content;
-      }
-      nav > a {
-        color: rgb(43 188 137);
-        text-decoration: none;
-        height: 1.5rem;
-      }
-      nav > a:nth-child(2) {
-        --pgap: 0.75rem;
-        --mgap: 16px;
-        border-top-width: 0px;
-        border-bottom-width: 0px;
-        border-left-width: 2px;
-        border-right-width: 2px;
-        border-style: dashed;
-        padding-inline: var(--pgap);
-        margin-inline: var(--mgap);
-      }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Jangam Yashwanth Raj</title>
+  <meta name="description" content="Data engineering systems, machine learning pipelines, and open-source web tools by Jangam Yashwanth Raj." />
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #10141c;
+      --surface-2: #151b26;
+      --border: #202838;
+      --border-strong: #2e3a52;
+      --text: #f1f5f9;
+      --text-secondary: #a8b3c7;
+      --muted: #708099;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+    }
 
-      .flex {
-        display: flex;
-      }
-      .flex-col {
-        display: flex;
-        flex-direction: column;
-      }
-      .justify-center {
-        justify-content: center;
-      }
-      .justify-between {
-        justify-content: space-between;
-      }
-      .align-center {
-        align-items: center;
-      }
-      .content-center {
-        display: grid;
-        place-content: center;
-      }
-      .contain {
-        width: 60%;
-        margin-inline: auto;
-      }
-      .highlight {
-        border-radius: 0.375rem;
-        background-color: rgb(49 54 59);
-        padding-inline: 0.25rem;
-      }
-      #container{
-        /* background-color: #31363B; */
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr ;
-        gap:5vmin;
-      }
-      #project{
-        height:23vmin;
-        width:34vmin;
-        padding: 10px;
-        background-color: #31363b;
-        transition: 1s all ease-in-out;
-      }
-      #project:hover{
-        transform: scale(1.05);
-      }
-      #project p{
-        padding: 5px;
-      }
-      .icons{
-        font-style: none;
-        display: inline-flex;
-        gap: 1vmin;
-      }
-    </style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 11, 16, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
+
+    .hero {
+      padding: 58px 0 36px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.10), transparent 45%);
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 42px);
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    .toolbar {
+      padding: 24px 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .search {
+      width: min(280px, 100%);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-bottom: 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .links {
+      display: flex;
+      gap: 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .links a:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 <body>
-    <header
-      class="flex contain justify-between align-center"
-      style="height: 10rem"
-    >
-      <h1 style="font-size: 30px">🚀Yash</h1>
-      <nav class="flex">
-        <a class="content-center" href="./index.html">Home</a>
-        <a class="content-center" href="./projects.html">Projects</a>
-        <a class="content-center" href="">Articles</a>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">YR</span>
+        <span>Jangam Yashwanth Raj</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./projects.html">Projects</a>
+        <a href="./index.html#stack">Stack</a>
+        <a href="./index.html#writing">Writing</a>
+        <a href="./index.html#contact">Contact</a>
       </nav>
-    </header>
-    <main style="margin-block: 3.5rem">
-        <div class="contain flex-col" style="gap: 1.75rem">
-            <p style="font-size: 2.1rem; color: #eee; font-weight: 600">
-                Projects
-            </p>
-            <div id="container">
-                <div id="project">
-                    <p class="title" style="font-size: 1.5rem; color: #eee; font-weight: 600">Malicious attackpredictor</p>
-                    <p style="line-height: 1.5rem" class="text-dimGrey leading-8 description">built a predictive model that a hack is going to happen or not</p>
-                    <p class="icons" style=" font-weight: 600 ;cursor: pointer;">
-                        <a href="./maintenance.html">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/></svg>
-                        </a>Live
-                    <a href="https://github.com/jyashwanthraj/Malicious-Server-Hack.git">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3V192c0 17.7 14.3 32 32 32H304c17.7 0 32-14.3 32-32V153.3C307.7 141 288 112.8 288 80c0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3V192c0 53-43 96-96 96H256v70.7c28.3 12.3 48 40.5 48 73.3c0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3V288H144c-53 0-96-43-96-96V153.3C19.7 141 0 112.8 0 80C0 35.8 35.8 0 80 0s80 35.8 80 80zm208 24a24 24 0 1 0 0-48 24 24 0 1 0 0 48zM248 432a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg>
-                    </a>Code
-                </p>
-                </div>
-                <div id="project">
-                    <p class="title" style="font-size: 1.5rem; color: #eee; font-weight: 600">Video background remover</p>
-                    <p style="line-height: 1.5rem" class="text-dimGrey leading-8 description">background Removal using OpenCV Python CVZone in video source
-                    </p>
-                    <p class="icons" style=" font-weight: 600 ;cursor: pointer;">
-                        <a href="">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/></svg>
-                        </a>Live
-                    <a href="https://github.com/jyashwanthraj/video_Background_Remover.git">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3V192c0 17.7 14.3 32 32 32H304c17.7 0 32-14.3 32-32V153.3C307.7 141 288 112.8 288 80c0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3V192c0 53-43 96-96 96H256v70.7c28.3 12.3 48 40.5 48 73.3c0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3V288H144c-53 0-96-43-96-96V153.3C19.7 141 0 112.8 0 80C0 35.8 35.8 0 80 0s80 35.8 80 80zm208 24a24 24 0 1 0 0-48 24 24 0 1 0 0 48zM248 432a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg>
-                    </a>Code
-                </p>
-                </div>
-                <div id="project">
-                    <p class="title" style="font-size: 1.5rem; color: #eee; font-weight: 600">Handwritten digits  recognition</p>
-                    <p style="line-height: 1.5rem" class="text-dimGrey leading-8 description">MNIST Digits Classification Neural Network in Python, Keras
-                    </p>
-                    <p class="icons" style=" font-weight: 600 ;cursor: pointer;">
-                        <a href="">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/></svg>
-                        </a>Live
-                    <a href="https://github.com/jyashwanthraj/handwritten-digits-recognition.git">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3V192c0 17.7 14.3 32 32 32H304c17.7 0 32-14.3 32-32V153.3C307.7 141 288 112.8 288 80c0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3V192c0 53-43 96-96 96H256v70.7c28.3 12.3 48 40.5 48 73.3c0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3V288H144c-53 0-96-43-96-96V153.3C19.7 141 0 112.8 0 80C0 35.8 35.8 0 80 0s80 35.8 80 80zm208 24a24 24 0 1 0 0-48 24 24 0 1 0 0 48zM248 432a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg>
-                    </a>Code
-                </p>
-                </div>
-                <div id="project">
-                    <p class="title" style="font-size: 1.5rem; color: #eee; font-weight: 600">Deep CNN Image Classifier</p>
-                    <p style="line-height: 1.5rem" class="text-dimGrey leading-8 description">MNIST Digits Classification Neural Network in Python, Keras
-                    </p>
-                    <p class="icons" style=" font-weight: 600 ;cursor: pointer;">
-                        <a href="">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/></svg>
-                        </a>Live
-                    <a href="https://github.com/jyashwanthraj/Deep-CNN-Image-Classifier.git">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3V192c0 17.7 14.3 32 32 32H304c17.7 0 32-14.3 32-32V153.3C307.7 141 288 112.8 288 80c0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3V192c0 53-43 96-96 96H256v70.7c28.3 12.3 48 40.5 48 73.3c0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3V288H144c-53 0-96-43-96-96V153.3C19.7 141 0 112.8 0 80C0 35.8 35.8 0 80 0s80 35.8 80 80zm208 24a24 24 0 1 0 0-48 24 24 0 1 0 0 48zM248 432a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg>
-                    </a>Code
-                </p>
-                </div>
-                <div id="project">
-                    <p class="title" style="font-size: 1.5rem; color: #eee; font-weight: 600">soon...</p>
-                    <p style="line-height: 1.5rem" class="text-dimGrey leading-8 description">soon...
-                    <p class="icons" style=" font-weight: 600 ;cursor: pointer;">
-                        <a href="">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/></svg>
-                        </a>Live
-                    <a href="">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3V192c0 17.7 14.3 32 32 32H304c17.7 0 32-14.3 32-32V153.3C307.7 141 288 112.8 288 80c0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3V192c0 53-43 96-96 96H256v70.7c28.3 12.3 48 40.5 48 73.3c0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3V288H144c-53 0-96-43-96-96V153.3C19.7 141 0 112.8 0 80C0 35.8 35.8 0 80 0s80 35.8 80 80zm208 24a24 24 0 1 0 0-48 24 24 0 1 0 0 48zM248 432a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg>
-                    </a>Code
-                </p>
-                </div>
-                <div id="project">
-                    <p class="title" style="font-size: 1.5rem; color: #eee; font-weight: 600">soon...</p>
-                    <p style="line-height: 1.5rem" class="text-dimGrey leading-8 description">soon...
-                    </p>
-                    <p class="icons" style=" font-weight: 600 ;cursor: pointer;">
-                        <a href="">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/></svg>
-                        </a>Live
-                    <a href="">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#2bbc89}</style><path d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3V192c0 17.7 14.3 32 32 32H304c17.7 0 32-14.3 32-32V153.3C307.7 141 288 112.8 288 80c0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3V192c0 53-43 96-96 96H256v70.7c28.3 12.3 48 40.5 48 73.3c0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3V288H144c-53 0-96-43-96-96V153.3C19.7 141 0 112.8 0 80C0 35.8 35.8 0 80 0s80 35.8 80 80zm208 24a24 24 0 1 0 0-48 24 24 0 1 0 0 48zM248 432a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></svg>
-                    </a>Code
-                </p>
-                </div>
-            </div>
-        </div>
-    </main>
+      <a class="btn" href="https://github.com/jyashwanthraj" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Archive</div>
+      <h1>Projects &amp; Engineering Labs</h1>
+      <p class="lead">A curated index of data engineering systems, machine learning workflows, computer vision tools, and web utilities built on GitHub.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filters" id="filters"></div>
+      <input class="search" id="search" type="search" placeholder="Search projects or stack..." />
+    </div>
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 Jangam Yashwanth Raj</span>
+    <span><a href="./index.html">← Back to Portfolio</a> · <a href="https://github.com/jyashwanthraj" target="_blank" rel="noopener">All Repositories</a></span>
+  </footer>
+
+  <script>
+    const PROJECTS = [
+      {
+        title: "BackfillSim (meridian-workspace)",
+        category: "Data Engineering",
+        badge: "Flagship",
+        description: "Zero-dependency Python simulator for partition-aware backfill blast radius, lookback expansion, Gini skew detection, OOM/SLA gating, and balanced wave scheduling — with a local web UI and idempotent SQLite audit ledger.",
+        tags: ["Python", "SQLite", "CI/CD", "Data Quality"],
+        repo: "https://github.com/jyashwanthraj/meridian-workspace",
+        demo: "https://jyashwanthraj.github.io/meridian-workspace/",
+      },
+      {
+        title: "Databricks Lakehouse Lab",
+        category: "Data Engineering",
+        badge: "Lakehouse",
+        description: "Hands-on Databricks notebooks and lakehouse engineering practice exploring distributed Spark transformations and scalable analytics workflows.",
+        tags: ["Databricks", "PySpark", "SQL"],
+        repo: "https://github.com/jyashwanthraj/Databricks",
+      },
+      {
+        title: "Malicious Server Hack Detection",
+        category: "ML & Vision",
+        badge: "3 Stars",
+        description: "Predictive model built to identify anomalous server behavior patterns early and flag potential intrusion attempts before impact.",
+        tags: ["Python", "Scikit-learn", "Jupyter"],
+        repo: "https://github.com/jyashwanthraj/Malicious-Server-Hack",
+      },
+      {
+        title: "Handwritten Digits Recognition",
+        category: "ML & Vision",
+        badge: "4 Stars",
+        description: "MNIST digits classification neural network implemented in Python and Keras with reproducible notebook experiments.",
+        tags: ["Python", "Keras", "Deep Learning"],
+        repo: "https://github.com/jyashwanthraj/handwritten-digits-recognition",
+      },
+      {
+        title: "Video Background Remover",
+        category: "ML & Vision",
+        badge: "4 Stars",
+        description: "Real-time video background removal utility built using OpenCV and CVZone for live camera and video streams.",
+        tags: ["Python", "OpenCV", "CVZone"],
+        repo: "https://github.com/jyashwanthraj/video_Background_Remover",
+      },
+      {
+        title: "Deep CNN Image Classifier",
+        category: "ML & Vision",
+        badge: "Vision",
+        description: "Convolutional neural network image classification pipeline written in Python.",
+        tags: ["Python", "CNN", "Deep Learning"],
+        repo: "https://github.com/jyashwanthraj/Deep-CNN-Image-Classifier",
+      },
+      {
+        title: "Auto-ML App",
+        category: "ML & Vision",
+        badge: "Automation",
+        description: "Automated machine learning experiment notebook streamlining model comparison and baseline evaluation.",
+        tags: ["Python", "AutoML", "Jupyter"],
+        repo: "https://github.com/jyashwanthraj/Auto-ML-app",
+      },
+      {
+        title: "100 Free Storefront Templates",
+        category: "Web & Tooling",
+        badge: "Live",
+        description: "Zero-build static template gallery featuring 100 curated themes across 10 collections, drop-in resources/ setup, validator/bundler script, and 101 downloadable ZIP kits.",
+        tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+        repo: "https://github.com/jyashwanthraj/meridian-workspace",
+        demo: "https://jyashwanthraj.github.io/meridian-workspace/",
+      },
+      {
+        title: "Pollution Tools",
+        category: "Web & Tooling",
+        badge: "4 Stars",
+        description: "Lightweight browser utilities focused on environmental monitoring and pollution data awareness.",
+        tags: ["HTML", "CSS", "Web"],
+        repo: "https://github.com/jyashwanthraj/pollution-tools",
+      },
+      {
+        title: "Dune Language Translator",
+        category: "Web & Tooling",
+        badge: "TypeScript",
+        description: "Interactive web translator application implemented with TypeScript.",
+        tags: ["TypeScript", "Web"],
+        repo: "https://github.com/jyashwanthraj/dunelanguagetranslator",
+      },
+      {
+        title: "Focus Timer",
+        category: "Web & Tooling",
+        badge: "Utility",
+        description: "Clean browser-based productivity timer designed for deep focus sessions.",
+        tags: ["HTML", "CSS", "JavaScript"],
+        repo: "https://github.com/jyashwanthraj/focus_timer",
+      },
+      {
+        title: "100 Days of Code",
+        category: "Web & Tooling",
+        badge: "Practice",
+        description: "Daily Python coding exercises, scripts, and fundamentals built across a 100-day consistency challenge.",
+        tags: ["Python", "Algorithms"],
+        repo: "https://github.com/jyashwanthraj/100-days-of-code",
+      },
+    ];
+
+    const state = { category: "All", search: "" };
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+
+    function renderFilters() {
+      const cats = ["All", "Data Engineering", "ML & Vision", "Web & Tooling"];
+      filtersEl.innerHTML = "";
+      for (const cat of cats) {
+        const btn = document.createElement("button");
+        btn.className = `pill${state.category === cat ? " active" : ""}`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          state.category = cat;
+          renderFilters();
+          renderGrid();
+        });
+        filtersEl.appendChild(btn);
+      }
+    }
+
+    function renderGrid() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = PROJECTS.filter((p) => {
+        if (state.category !== "All" && p.category !== state.category) return false;
+        if (q && !`${p.title} ${p.description} ${p.category} ${p.tags.join(" ")}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      gridEl.innerHTML = "";
+      if (!filtered.length) {
+        gridEl.innerHTML = `<p style="color:var(--muted);">No matching projects found.</p>`;
+        return;
+      }
+      for (const p of filtered) {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top">
+            <h2>${p.title}</h2>
+            <span class="badge">${p.badge}</span>
+          </div>
+          <p>${p.description}</p>
+          <div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="links">
+            <a href="${p.repo}" target="_blank" rel="noopener">Source Code →</a>
+            ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">Live Demo →</a>` : ""}
+          </div>
+        `;
+        gridEl.appendChild(card);
+      }
+    }
+
+    document.getElementById("search").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+
+    renderFilters();
+    renderGrid();
+  </script>
 </body>
 </html>
